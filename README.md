@@ -11,8 +11,8 @@ The hub at https://sahilkoditkar.github.io/games/ and the leaderboard shared by 
 
 ## Archive a game
 
-Add `archived: true` to its line in `GAMES` in `index.html`. It moves from the main list to the
-Archive menu and stays playable. Delete the flag to bring it back.
+Add `archived: true` to its line in `GAMES` in `index.html`. It becomes a small card at the end
+with an Archived badge and stays playable. Delete the flag to bring it back.
 
 ## Turn the leaderboards on
 

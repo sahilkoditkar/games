@@ -27,7 +27,8 @@ p{margin:0}
 header p{margin-top:10px;font-size:20px}
 .games{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px;margin-top:clamp(22px,3vw,36px)}
 .game{grid-column:span 4;display:flex;flex-direction:column;border-radius:14px;overflow:hidden;background:#fff;color:inherit;text-decoration:none;box-shadow:0 5px 0 #c98f00;transition:transform .15s,box-shadow .15s}
-.now .game:nth-child(-n+5),.old .game{grid-column:span 3}
+.now .game:nth-child(-n+5){grid-column:span 3}
+.old .game{grid-column:auto}
 .now .game:first-child{grid-column:span 6;grid-row:span 2}
 .game:hover{transform:translateY(3px);box-shadow:0 2px 0 #c98f00}
 .game img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;background:var(--ink)}
@@ -35,11 +36,13 @@ header p{margin-top:10px;font-size:20px}
 .game div{padding:14px 16px 16px}
 .game p{margin-top:5px;font-size:16px;line-height:1.35}
 .now .game:first-child h3{font-size:32px}.now .game:first-child p{font-size:18px}
-details{margin-top:clamp(28px,4vw,44px)}
-summary{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 18px;border-radius:8px;background:var(--ink);color:#fff;font-weight:800;cursor:pointer;list-style:none}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"";width:9px;height:9px;border:solid;border-width:0 3px 3px 0;transform:translateY(-3px) rotate(45deg)}
-[open]>summary::after{transform:translateY(2px) rotate(225deg)}
+.games.old{grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:14px;margin-top:18px}
+.old .game{flex-direction:row;align-items:center;border-radius:10px;box-shadow:0 3px 0 #c98f00}
+.old .game img{width:92px;flex:none}
+.old .game div{padding:5px 10px}
+.old h3{font-size:18px}
+.badge{display:inline-flex;align-items:center;gap:5px;margin-top:5px;padding:2px 9px 2px 7px;border-radius:6px;background:var(--ink);color:#fff;font-size:14px;font-weight:700}
+.badge svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .boards{background:var(--green);color:#fff}
 .sign{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px)}
 .sign p{margin-top:10px}
@@ -57,8 +60,8 @@ footer{background:var(--ink);color:#fff}footer a{color:var(--yellow);display:inl
 [hidden]{display:none!important}
 /* with seven games, the last two share a row */
 @media(min-width:901px){.now .game:nth-child(6):nth-last-child(2),.now .game:nth-child(7):last-child{grid-column:span 6}}
-@media(max-width:900px){.now .game:nth-child(n),.old .game{grid-column:span 6}.now .game:first-child{grid-column:span 12}.now .game:first-child img{flex:none;height:auto;aspect-ratio:8/5}.sign{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:520px){.now .game:nth-child(n),.old .game{grid-column:span 12}}
+@media(max-width:900px){.now .game:nth-child(n){grid-column:span 6}.now .game:first-child{grid-column:span 12}.now .game:first-child img{flex:none;height:auto;aspect-ratio:8/5}.sign{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.now .game:nth-child(n){grid-column:span 12}}
 @media(prefers-reduced-motion:reduce){.game{transition:none}}
 </style>
 </head>
@@ -68,10 +71,7 @@ footer{background:var(--ink);color:#fff}footer a{color:var(--yellow);display:inl
   <h1>Games by Sahil Koditkar</h1>
   <p>Race, build and trade, free in your browser. Nothing to install.</p>
   <nav class="games now" id="games" aria-label="Games"></nav>
-  <details>
-    <summary>Archive</summary>
-    <nav class="games old" id="archive" aria-label="Archived games"></nav>
-  </details>
+  <nav class="games old" id="archive" aria-label="Archived games"></nav>
 </div></header>
 
 <section class="band boards" aria-labelledby="lb"><div class="in sign">
@@ -102,25 +102,27 @@ footer{background:var(--ink);color:#fff}footer a{color:var(--yellow);display:inl
 {
   // To add a game: put a 960x600 cover in covers/<id>.webp and add a line here.
   // The first game is shown large. The id must match the game name used in setup.sql.
-  // archived: true moves a game into the Archive menu.
+  // The order here is the order on the page.
+  // archived: true shows a game as a small card at the end, with an Archived badge and no text.
   // url: only for a game that is not at sahilkoditkar.github.io/game-<id>/.
   const GAMES = [
-    { id: 'rook-rally', name: 'Rook Rally', text: 'Fifteen rally stages through forest, desert, snow, coast and volcanoes. Follow the pace notes and beat your own ghost.' },
+    { id: 'roadway', name: 'Roadway', text: 'Draw the roads, beat the traffic and get every parcel home. Easy to start, hard to put down.' },
+    { id: 'rook-rally', name: 'Rook Rally', text: 'Fifteen rally stages, from forest to volcano.' },
     { id: 'city', name: 'Townwright', text: 'Lay roads, zone land and run a living 3D town.' },
-    { id: 'roadway', name: 'Roadway', text: 'Draw the roads. Get every parcel home.' },
+    { id: 'monopoly', name: 'Skyline Tycoon', text: 'Trade world cities with 2 to 4 players, or against the computer.' },
     { id: 'turbo-tour-2', name: 'Turbo Tour 2', text: 'An open-world island, circuits and split screen.' },
     { id: 'airline', name: 'Contrail', text: 'Build an airline and join up the world.' },
-    { id: 'monopoly', name: 'Skyline Tycoon', text: 'Trade world cities with 2 to 4 players, or against the computer.' },
     { id: 'duel-hub', name: 'Duel Hub', text: '26 quick games for two. Play a friend or the computer. Can take a minute to wake up.', url: 'https://game2p.onrender.com/' },
-    { id: 'turbo-tour', name: 'Turbo Tour', text: 'The original: 16 circuits, drifting and two-player split screen.', archived: true },
-    { id: 'dustline', name: 'Dustline', text: 'A pocket rally. Short low-poly stages against the clock.', archived: true },
     { id: 'f1', name: 'Overcut', text: 'Open-wheel racing with changing weather and pit stops.', archived: true },
+    { id: 'dustline', name: 'Dustline', text: 'A pocket rally. Short low-poly stages against the clock.', archived: true },
+    { id: 'turbo-tour', name: 'Turbo Tour', text: 'The original: 16 circuits, drifting and two-player split screen.', archived: true },
   ];
   const $ = (id) => document.getElementById(id);
 
+  const BADGE = '<span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v5H3zM5 9v11h14V9M10 13h4"/></svg>Archived</span>';
   const cards = (list) => list.map((g, i) => `<a class="game" href="${g.url || `../game-${g.id}/`}">
     <img src="covers/${g.id}.webp" width="960" height="600" alt=""${g.archived || i > 4 ? ' loading="lazy"' : ''}>
-    <div><h3>${g.name}</h3><p>${g.text}</p></div></a>`).join('');
+    <div><h3>${g.name}</h3>${g.archived ? BADGE : `<p>${g.text}</p>`}</div></a>`).join('');
   $('games').innerHTML = cards(GAMES.filter((g) => !g.archived));
   $('archive').innerHTML = cards(GAMES.filter((g) => g.archived));
 
