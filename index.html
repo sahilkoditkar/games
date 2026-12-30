@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Games by Sahil Koditkar</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Free racing, city building and strategy games that run in your browser. Nothing to install.">
+<meta name="theme-color" content="#ffc52e">
+<meta property="og:title" content="Games by Sahil Koditkar">
+<meta property="og:description" content="Free racing, city building and strategy games that run in your browser.">
+<meta property="og:image" content="https://sahilkoditkar.github.io/games/covers/share.jpg">
+<meta property="og:url" content="https://sahilkoditkar.github.io/games/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a6644'/%3E%3Cpath d='M11 8l13 8-13 8z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Overpass;src:url(fonts/overpass.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--yellow:#ffc52e;--ink:#1d1a16;--green:#0a6644}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--yellow);color:var(--ink);font:17px/1.5 Overpass,system-ui,sans-serif}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+h1,h2,h3{margin:0;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(38px,6vw,64px);font-weight:900}
+h2{font-size:clamp(30px,4vw,44px);font-weight:800}
+h3{font-size:22px;font-weight:800}
+p{margin:0}
+header p{margin-top:10px;font-size:20px}
+.games{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px;margin-top:clamp(22px,3vw,36px)}
+.game{grid-column:span 4;display:flex;flex-direction:column;border-radius:14px;overflow:hidden;background:#fff;color:inherit;text-decoration:none;box-shadow:0 5px 0 #c98f00;transition:transform .15s,box-shadow .15s}
+.game:nth-child(-n+5){grid-column:span 3}
+.game:first-child{grid-column:span 6;grid-row:span 2}
+.game:hover{transform:translateY(3px);box-shadow:0 2px 0 #c98f00}
+.game img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;background:var(--ink)}
+.game:first-child img{flex:1;height:0;min-height:260px;aspect-ratio:auto}
+.game div{padding:14px 16px 16px}
+.game p{margin-top:5px;font-size:16px;line-height:1.35}
+.game:first-child h3{font-size:32px}.game:first-child p{font-size:18px}
+.boards{background:var(--green);color:#fff}
+.sign{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px)}
+.sign p{margin-top:10px}
+form{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}label{font-weight:700}form label{flex:1 0 100%}
+input,select,button{min-height:46px;border:0;border-radius:8px;padding:0 14px;font:inherit;color:var(--ink);background:#fff}
+input{flex:1}button{background:var(--yellow);font-weight:800;cursor:pointer}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pick select{width:100%;margin-top:4px}
+ol{list-style:none;margin:18px 0 0;padding:0}
+li{display:grid;grid-template-columns:2em 1fr auto;gap:12px;padding:10px 14px;border-top:1px solid #ffffff40;font-size:19px}
+li span:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+li span:last-child{font-weight:800;font-variant-numeric:tabular-nums}
+.me{background:var(--yellow);color:var(--ink);border-radius:8px}
+footer{background:var(--ink);color:#fff}footer a{color:var(--yellow);display:inline-block;padding:10px 0}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}.boards :focus-visible,footer :focus-visible{outline-color:#fff}
+[hidden]{display:none!important}
+@media(max-width:900px){.game,.game:nth-child(-n+5){grid-column:span 6}.game:first-child{grid-column:span 12}.game:first-child img{flex:none;height:auto;aspect-ratio:8/5}.sign{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.game,.game:nth-child(-n+5){grid-column:span 12}}
+@media(prefers-reduced-motion:reduce){.game{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<header class="band"><div class="in">
+  <h1>Games by Sahil Koditkar</h1>
+  <p>Race, build and trade, free in your browser. Nothing to install.</p>
+  <nav class="games" id="games" aria-label="Games"></nav>
+</div></header>
+
+<section class="band boards" aria-labelledby="lb"><div class="in sign">
+  <div>
+    <h2 id="lb">Leaderboards</h2>
+    <p id="about">Opening soon. The best times and scores will be listed here.</p>
+    <form id="nameForm" hidden>
+      <label for="name">Your name, used in every game</label>
+      <input id="name" minlength="2" maxlength="16" required autocomplete="nickname">
+      <button>Save</button>
+    </form>
+    <p id="nameStatus" role="status"></p>
+  </div>
+  <div id="panel" hidden>
+    <div class="pick">
+      <label>Game<select id="game"></select></label>
+      <label>Board<select id="board"></select></label>
+    </div>
+    <ol id="scores"></ol>
+    <p id="status" role="status"></p>
+  </div>
+</div></section>
+</main>
+<footer class="band"><div class="in"><a href="https://github.com/sahilkoditkar">Sahil Koditkar on GitHub</a></div></footer>
+
+<script src="scores.js"></script>
+<script>
+{
+  // To add a game: put a 960x600 cover in covers/<id>.webp and add a line here.
+  // The first game is shown large. The id must match the game name used in setup.sql.
+  const GAMES = [
+    { id: 'rook-rally', name: 'Rook Rally', text: 'Fifteen rally stages through forest, desert, snow, coast and volcanoes. Follow the pace notes and beat your own ghost.' },
+    { id: 'city', name: 'Townwright', text: 'Lay roads, zone land and run a living 3D town.' },
+    { id: 'roadway', name: 'Roadway', text: 'Draw the roads. Get every parcel home.' },
+    { id: 'turbo-tour-2', name: 'Turbo Tour 2', text: 'An open-world island, circuits and split screen.' },
+    { id: 'airline', name: 'Contrail', text: 'Build an airline and join up the world.' },
+    { id: 'dustline', name: 'Dustline', text: 'A pocket rally. Short low-poly stages against the clock.' },
+    { id: 'monopoly', name: 'Skyline Tycoon', text: 'Trade world cities with 2 to 4 players, or against the computer.' },
+    { id: 'turbo-tour', name: 'Turbo Tour', text: 'The original: 16 circuits, drifting and two-player split screen.' },
+  ];
+  const $ = (id) => document.getElementById(id);
+
+  $('games').innerHTML = GAMES.map((g, i) => `<a class="game" href="../game-${g.id}/">
+    <img src="covers/${g.id}.webp" width="960" height="600" alt=""${i > 4 ? ' loading="lazy"' : ''}>
+    <div><h3>${g.name}</h3><p>${g.text}</p></div></a>`).join('');
+
+  const options = (select, list) => select.replaceChildren(...list.map(([value, label]) => new Option(label, value)));
+  let boards = [], latest = 0;
+
+  async function showScores() {
+    const turn = ++latest;
+    const board = boards.find((b) => b.game === $('game').value && b.board === $('board').value);
+    $('status').textContent = 'Loading…';
+    const scores = await Scores.top(board.game, board.board);
+    if (turn !== latest) return;  // a newer choice was made meanwhile
+    Scores.rows($('scores'), scores || [], board.unit);
+    $('status').textContent = !scores ? 'Could not load this board. Try again in a moment.'
+      : scores.length ? '' : 'No scores yet. Yours could be first.';
+  }
+  function showBoards() {
+    options($('board'), boards.filter((b) => b.game === $('game').value).map((b) => [b.board, b.label]));
+    showScores();
+  }
+
+  async function start() {
+    if (!window.Scores?.ready) return;
+    const list = await Scores.boards();
+    boards = (list || []).filter((b) => GAMES.some((g) => g.id === b.game));
+    if (!boards.length) {
+      $('about').textContent = 'The leaderboards are not available right now. The games still work.';
+      return;
+    }
+    $('about').textContent = 'Finish a run in any of these games and your best goes on the board.';
+    options($('game'), GAMES.filter((g) => boards.some((b) => b.game === g.id)).map((g) => [g.id, g.name]));
+    $('name').value = Scores.name;
+    $('nameForm').hidden = $('panel').hidden = false;
+    $('game').onchange = showBoards;
+    $('board').onchange = showScores;
+    $('nameForm').onsubmit = async (e) => {
+      e.preventDefault();
+      const result = await Scores.setName($('name').value);
+      $('nameStatus').textContent = result.ok ? `Saved. You are playing as ${result.name}.` : result.reason;
+      if (result.ok) showScores();
+    };
+    showBoards();
+  }
+  start();
+}
+</script>
+</body>
+</html>
