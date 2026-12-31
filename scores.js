@@ -8,8 +8,8 @@
 // score is kept in the browser and sent next time.
 (() => {
   // Both values are public by design. Never put a secret or service_role key here.
-  const URL_ = '';  // https://xxxx.supabase.co
-  const KEY = '';   // sb_publishable_...
+  const URL_ = 'https://ellznmzzhnmxwlvyhjfm.supabase.co';
+  const KEY = 'sb_publishable_SMW9zHsKarArc7WoHiDUCg_9CIjMUj-';
 
   const ready = Boolean(URL_ && KEY);
   const SESSION = 'games.session', NAME = 'games.name', QUEUE = 'games.queue';
