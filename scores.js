@@ -172,6 +172,7 @@
   const CSS = `
     dialog{box-sizing:border-box;width:min(420px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:22px;border:3px solid #fff;border-radius:16px;outline:3px solid #0a6644;background:#0a6644;color:#fff;font:17px/1.4 system-ui,sans-serif}
     dialog::backdrop{background:#0009}
+    [hidden]{display:none!important}
     h2{margin:0 0 12px;font-size:26px;line-height:1.1}
     ol{list-style:none;margin:0;padding:0}
     li{display:grid;grid-template-columns:2.2em 1fr auto;gap:8px;padding:7px 10px;border-radius:8px}
@@ -179,7 +180,8 @@
     li span:last-child{font-variant-numeric:tabular-nums;font-weight:700}
     .me{background:#ffc52e;color:#1d1a16}
     form{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}label{flex:1 0 100%}
-    input,button{box-sizing:border-box;min-height:44px;border:0;border-radius:8px;padding:0 14px;font:inherit}
+    select{width:100%;margin-bottom:10px;background:#fff;color:#1d1a16}
+    input,select,button{box-sizing:border-box;min-height:44px;border:0;border-radius:8px;padding:0 14px;font:inherit}
     input{flex:1;min-width:0;background:#fff;color:#1d1a16}button{background:#ffc52e;color:#1d1a16;font-weight:700;cursor:pointer}
     .close{width:100%;margin-top:12px;background:#fff}
     :focus-visible{outline:3px solid #1d1a16;outline-offset:2px}p{margin:8px 0 0}`;
@@ -201,7 +203,7 @@
     const host = document.createElement('div');
     const root = host.attachShadow({ mode: 'open' });
     root.innerHTML = `<style>${CSS}</style><dialog aria-labelledby="t"><h2 id="t">Leaderboard</h2>
-      <ol></ol><p class="status" role="status">Loading…</p>
+      <select aria-label="Board" hidden></select><ol></ol><p class="status" role="status">Loading…</p>
       <form hidden><label for="n">Your name on the board</label><input id="n" minlength="2" maxlength="16" required autocomplete="nickname"><button>Save</button></form>
       <button class="close" type="button">Close</button></dialog>`;
     const $ = (q) => root.querySelector(q);
@@ -212,11 +214,24 @@
     dialog.addEventListener('close', () => host.remove());
     $('.close').onclick = () => dialog.close();
     dialog.showModal();
+    $('select').onchange = async () => {
+      board = $('select').value;
+      $('ol').replaceChildren();
+      $('.status').textContent = 'Loading…';
+      await refresh();
+    };
 
     const refresh = async () => {
-      const [list, scores] = await Promise.all([boards(), top(game, board)]);
-      const info = list?.find((b) => b.game === game && b.board === board);
-      if (info) $('h2').textContent = info.label;
+      const shown = board;
+      const [list, scores] = await Promise.all([boards(), top(game, shown)]);
+      if (shown !== board) return;  // another board was picked while this one loaded
+      const all = (list || []).filter((b) => b.game === game);
+      const info = all.find((b) => b.board === board);
+      if (all.length > 1 && !$('option')) {
+        $('select').append(...all.map((b) => new Option(b.label, b.board)));
+        $('select').value = board;
+        $('select').hidden = false;
+      } else if (all.length === 1) $('h2').textContent = info?.label ?? 'Leaderboard';
       rows($('ol'), scores || [], info?.unit);
       $('.status').textContent = !scores ? 'The leaderboard is not available right now.' : scores.length ? '' : 'No scores yet. Yours could be first.';
       $('form').hidden = !scores;
