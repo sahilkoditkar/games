@@ -12,7 +12,7 @@
   const KEY = 'sb_publishable_SMW9zHsKarArc7WoHiDUCg_9CIjMUj-';
 
   const ready = Boolean(URL_ && KEY);
-  const SESSION = 'games.session', NAME = 'games.name', QUEUE = 'games.queue';
+  const SESSION = 'games.session', NAME = 'games.name', QUEUE = 'games.queue', PAST = 'games.past';
 
   const load = (key, fallback) => {
     try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
@@ -116,10 +116,29 @@
     flushing = true;
     try {
       for (let next; (next = load(QUEUE, [])[0]);) {
-        try { await send(next); } catch (error) { if (!refused(error)) break; }
+        try { await send(next); } catch (error) {
+          if (!refused(error)) {
+            if (error.status === 429) setTimeout(flush, 65000);  // over the limit of 10 a minute
+            break;
+          }
+        }
         store(QUEUE, load(QUEUE, []).slice(1));
       }
     } finally { flushing = false; }
+  }
+
+  // Bests the player set before the game had a leaderboard: { board: value }.
+  // Call it each time the game loads. Each browser sends them once.
+  function addPast(game, bests) {
+    const done = load(PAST, []);
+    if (!ready || done.includes(game)) return;
+    const past = Object.entries(bests)
+      .map(([board, value]) => ({ game, board, value: Math.round(value) }))
+      .filter((s) => s.value > 0);
+    store(PAST, [...done, game]);
+    if (!load(PAST, []).includes(game)) return;  // storage is blocked, so this would repeat on every visit
+    store(QUEUE, [...load(QUEUE, []), ...past]);
+    flush();
   }
 
   // Resolves to [{ rank, name, value, is_me }], or null if it could not load.
@@ -212,6 +231,6 @@
     await refresh();
   }
 
-  window.Scores = { ready, submit, top, boards, open, setName, format, rows, get name() { return load(NAME, ''); } };
+  window.Scores = { ready, submit, addPast, top, boards, open, setName, format, rows, get name() { return load(NAME, ''); } };
   flush();
 })();

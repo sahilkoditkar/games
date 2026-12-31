@@ -32,6 +32,9 @@ window.Scores?.submit('roadway', 412, 'meadow');
 
 // From a "Leaderboard" button. Also lets the player set their name.
 window.Scores?.open('roadway', 'meadow');
+
+// When the game loads: bests saved before it had a leaderboard. Sent once per browser.
+window.Scores?.addPast('roadway', { meadow: 380, delta: 512 });
 ```
 
 `?.` keeps the game working if the script did not load. `submit` never throws; scores that
