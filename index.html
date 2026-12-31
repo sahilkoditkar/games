@@ -139,8 +139,9 @@ footer{background:var(--ink);color:#fff}footer a{color:var(--yellow);display:inl
       $('about').textContent = 'The leaderboards are not available right now. The games still work.';
       return;
     }
-    $('about').textContent = 'Finish a run in any of these games and your best goes on the board.';
-    options($('game'), GAMES.filter((g) => boards.some((b) => b.game === g.id)).map((g) => [g.id, g.name]));
+    const ranked = GAMES.filter((g) => boards.some((b) => b.game === g.id));
+    $('about').textContent = `Finish a run in ${ranked.map((g) => g.name).join(' or ')} and your best goes on the board.`;
+    options($('game'), ranked.map((g) => [g.id, g.name]));
     $('name').value = Scores.name;
     $('nameForm').hidden = $('panel').hidden = false;
     $('game').onchange = showBoards;
