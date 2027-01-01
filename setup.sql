@@ -144,7 +144,29 @@ insert into public.boards (game, board, label, unit, lowest_wins, min_value, max
   ('rook-rally', 'coast-3', 'Lantern Cliffs', 'time', true, 106000, 1800000, 12),
   ('rook-rally', 'peaks-1', 'Cinder Pass', 'time', true, 30000, 1800000, 13),
   ('rook-rally', 'peaks-2', 'Obsidian Steps', 'time', true, 84000, 1800000, 14),
-  ('rook-rally', 'peaks-3', 'The Caldera', 'time', true, 98000, 1800000, 15)
+  ('rook-rally', 'peaks-3', 'The Caldera', 'time', true, 98000, 1800000, 15),
+  -- Its drift scores: at most 50 points for every metre of the stage.
+  ('rook-rally', 'forest-1-drift', 'Fernhollow drift', 'points', false, 1, 105000, 16),
+  ('rook-rally', 'forest-2-drift', 'Timberline drift', 'points', false, 1, 230000, 17),
+  ('rook-rally', 'forest-3-drift', 'Stag Moor drift', 'points', false, 1, 270000, 18),
+  ('rook-rally', 'desert-1-drift', 'Dry Fork drift', 'points', false, 1, 115000, 19),
+  ('rook-rally', 'desert-2-drift', 'Redmesa drift', 'points', false, 1, 250000, 20),
+  ('rook-rally', 'desert-3-drift', 'Scorpion Wash drift', 'points', false, 1, 250000, 21),
+  ('rook-rally', 'snow-1-drift', 'Whitebarrow drift', 'points', false, 1, 110000, 22),
+  ('rook-rally', 'snow-2-drift', 'Frostgate drift', 'points', false, 1, 225000, 23),
+  ('rook-rally', 'snow-3-drift', 'Long Night drift', 'points', false, 1, 235000, 24),
+  ('rook-rally', 'coast-1-drift', 'Gull Point drift', 'points', false, 1, 110000, 25),
+  ('rook-rally', 'coast-2-drift', 'Saltmarsh drift', 'points', false, 1, 265000, 26),
+  ('rook-rally', 'coast-3-drift', 'Lantern Cliffs drift', 'points', false, 1, 265000, 27),
+  ('rook-rally', 'peaks-1-drift', 'Cinder Pass drift', 'points', false, 1, 75000, 28),
+  ('rook-rally', 'peaks-2-drift', 'Obsidian Steps drift', 'points', false, 1, 210000, 29),
+  ('rook-rally', 'peaks-3-drift', 'The Caldera drift', 'points', false, 1, 245000, 30),
+  -- Its rallies, all three stages of a region on one clock: no faster than the three stages above.
+  ('rook-rally', 'forest-rally', 'Forest rally', 'time', true, 242000, 5400000, 31),
+  ('rook-rally', 'desert-rally', 'Desert rally', 'time', true, 246000, 5400000, 32),
+  ('rook-rally', 'snow-rally', 'Snow rally', 'time', true, 228000, 5400000, 33),
+  ('rook-rally', 'coast-rally', 'Coast rally', 'time', true, 256000, 5400000, 34),
+  ('rook-rally', 'peaks-rally', 'Peaks rally', 'time', true, 212000, 5400000, 35)
 on conflict (game, board) do update set
   label = excluded.label, unit = excluded.unit, lowest_wins = excluded.lowest_wins,
   min_value = excluded.min_value, max_value = excluded.max_value, position = excluded.position;
