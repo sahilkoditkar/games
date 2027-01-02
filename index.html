@@ -33,16 +33,14 @@ header p{margin-top:10px;font-size:20px}
 .game:hover{transform:translateY(3px);box-shadow:0 2px 0 #c98f00}
 .game img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;background:var(--ink)}
 .game:first-child img{flex:1;height:0;min-height:260px;aspect-ratio:auto}
-.game div{flex:1;display:flex;flex-direction:column;align-items:flex-start;padding:14px 16px 16px}
-.game:first-child div{flex:none}
-/* how to play it, along the bottom of every card */
-.play{display:flex;gap:3px;margin-top:auto;padding:3px 8px 1px;border-radius:99px;background:var(--yellow);font-size:13px;line-height:1.4}
-.game:first-child .play{padding:4px 11px 2px;font-size:15px}
+.game div{padding:14px 16px 16px}
+/* what it is, who can play (green), then how to play it (yellow, emoji) */
 .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
-.tags span{padding:3px 8px 1px;border-radius:99px;background:#fff0c2;font-size:13px;font-weight:700;line-height:1.4;white-space:nowrap}
-.tags span:last-child{background:var(--green);color:#fff}
-.game:first-child .tags span{font-size:15px;padding:4px 11px 2px}
-.game p{margin:8px 0 12px;font-size:16px;line-height:1.35}
+.tags>span{padding:3px 8px 1px;border-radius:99px;background:#fff0c2;font-size:13px;font-weight:700;line-height:1.4;white-space:nowrap}
+.tags>.who{background:var(--green);color:#fff}
+.tags>.play{display:flex;gap:1px;padding-inline:6px;background:var(--yellow)}
+.game:first-child .tags>span{font-size:15px;padding:4px 11px 2px}
+.game p{margin-top:8px;font-size:16px;line-height:1.35}
 .game:nth-child(n+6) h3{font-size:20px}.game:nth-child(n+6) p{font-size:15px}
 .game:first-child h3{font-size:32px}.game:first-child p{font-size:18px}
 .boards{background:var(--green);color:#fff}
@@ -62,7 +60,7 @@ footer{background:var(--ink);color:#fff}footer a{color:var(--yellow);display:inl
 [hidden]{display:none!important}
 @media(max-width:1000px){.games{grid-template-columns:repeat(2,minmax(0,1fr))}.game:nth-child(n){grid-column:span 1}.game:first-child{grid-column:1/-1}.game:first-child img{flex:none;height:auto;aspect-ratio:8/5}.sign{grid-template-columns:minmax(0,1fr)}}
 /* phones: full-width cards, then the small ones in pairs with just a name and tags */
-@media(max-width:600px){.game:nth-child(-n+5){grid-column:1/-1}.game:nth-child(n+6) h3{font-size:18px}.game:nth-child(n+6) div{padding:12px 12px 14px}.game:nth-child(n+6) p{display:none}.game:nth-child(n+6) .tags{margin-bottom:10px}}
+@media(max-width:600px){.game:nth-child(-n+5){grid-column:1/-1}.game:nth-child(n+6) h3{font-size:18px}.game:nth-child(n+6) div{padding:12px 12px 14px}.game:nth-child(n+6) p{display:none}}
 @media(prefers-reduced-motion:reduce){.game{transition:none}}
 </style>
 </head>
@@ -105,7 +103,7 @@ footer{background:var(--ink);color:#fff}footer a{color:var(--yellow);display:inl
   // The order here is the order on the page.
   // tags: what kind of game, its style, then who can play. For the last one:
   //   'Solo' = one player only, '2 players' = on the same screen, 'Online' = a friend anywhere.
-  // play: the main ways to control it, from the PLAY list below. They show as emoji at the bottom of the card.
+  // play: the main ways to control it, from the PLAY list below. They show as emoji after the tags.
   // url: only for a game that is not at sahilkoditkar.github.io/game-<id>/.
   const GAMES = [
     { id: 'roadway', name: 'Roadway', tags: ['Puzzle', 'Traffic', 'Solo'], play: ['mouse', 'touch'], text: 'Draw the roads, beat the traffic and get every parcel home. Easy to start, hard to put down.' },
@@ -116,7 +114,7 @@ footer{background:var(--ink);color:#fff}footer a{color:var(--yellow);display:inl
     { id: 'duel-hub', name: 'Duel Hub', tags: ['Mini games', '1 v 1', 'Online'], play: ['mouse', 'keyboard', 'touch'], text: '26 quick games for two. Play a friend, a stranger or the computer. Can take a minute to wake up.', url: 'https://game2p.onrender.com/' },
     { id: 'city', name: 'Townwright', tags: ['City builder', '3D', 'Solo'], play: ['mouse', 'touch'], text: 'Lay roads, zone land and run a living 3D town.' },
     { id: 'turbo-tour', name: 'Turbo Tour', tags: ['Racing', 'Drift', '2 players'], play: ['keyboard', 'controller', 'touch'], text: 'Six crews run the island. Race them, beat their bosses and keep their cars.' },
-    { id: 'horn-ok-pune', name: 'Horn OK Pune', tags: ['Driving', 'Open world', 'Solo'], play: ['keyboard', 'controller', 'touch'], text: 'Drive a cab or a painted truck around a little Pune, or just roam.' },
+    { id: 'horn-ok-pune', name: 'Horn OK Pune', tags: ['Driving', 'Free roam', 'Solo'], play: ['keyboard', 'controller', 'touch'], text: 'Drive a cab or a painted truck around a little Pune, or just roam.' },
     { id: 'f1', name: 'Overcut', tags: ['Racing', 'Formula', 'Solo'], play: ['keyboard', 'controller', 'touch'], text: 'Open-wheel racing with changing weather and pit stops.' },
     { id: 'empire', name: 'Kilnborn', tags: ['Strategy', 'Battle', 'Solo'], play: ['mouse', 'touch'], text: 'Raise a village of fired clay, build walls and break your rivals.' },
   ];
@@ -126,8 +124,8 @@ footer{background:var(--ink);color:#fff}footer a{color:var(--yellow);display:inl
   $('games').innerHTML = GAMES.map((g, i) => `<a class="game" href="${g.url || `../game-${g.id}/`}">
     <img src="covers/${g.id}.webp" width="960" height="600" alt=""${i > 4 ? ' loading="lazy"' : ''}>
     <div><h3>${g.name}</h3>
-    <span class="tags">${g.tags.map((t) => `<span>${t}</span>`).join(' ')}</span><p>${g.text}</p>
-    <span class="play" role="img" aria-label="Play with ${g.play.join(', ')}" title="Play with ${g.play.join(', ')}">${g.play.map((p) => `<span>${PLAY[p]}</span>`).join('')}</span></div></a>`).join('');
+    <span class="tags">${g.tags.map((t, n) => `<span${n === 2 ? ' class="who"' : ''}>${t}</span>`).join(' ')}
+    <span class="play" role="img" aria-label="Play with ${g.play.join(', ')}" title="Play with ${g.play.join(', ')}">${g.play.map((p) => `<span>${PLAY[p]}</span>`).join('')}</span></span><p>${g.text}</p></div></a>`).join('');
 
   const options = (select, list) => select.replaceChildren(...list.map(([value, label]) => new Option(label, value)));
   let boards = [], latest = 0;
