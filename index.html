@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <title>Games by Sahil Koditkar</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Free racing, city building and strategy games that run in your browser. Nothing to install.">
+<meta name="description" content="Free racing, fighting, building and strategy games that run in your browser. Nothing to install.">
 <meta name="theme-color" content="#ffc52e">
 <meta property="og:title" content="Games by Sahil Koditkar">
-<meta property="og:description" content="Free racing, city building and strategy games that run in your browser.">
+<meta property="og:description" content="Free racing, fighting, building and strategy games that run in your browser.">
 <meta property="og:image" content="https://sahilkoditkar.github.io/games/covers/share.jpg">
 <meta property="og:url" content="https://sahilkoditkar.github.io/games/">
 <meta name="twitter:card" content="summary_large_image">
@@ -34,7 +34,11 @@ header p{margin-top:10px;font-size:20px}
 .game img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;background:var(--ink)}
 .game:first-child img{flex:1;height:0;min-height:260px;aspect-ratio:auto}
 .game div{padding:14px 16px 16px}
-.game p{margin-top:5px;font-size:16px;line-height:1.35}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.tags span{padding:3px 8px 1px;border-radius:99px;background:#fff0c2;font-size:13px;font-weight:700;line-height:1.4;white-space:nowrap}
+.tags span:last-child{background:var(--green);color:#fff}
+.game:first-child .tags span{font-size:15px;padding:4px 11px 2px}
+.game p{margin-top:8px;font-size:16px;line-height:1.35}
 .game:nth-child(n+6) h3{font-size:20px}.game:nth-child(n+6) p{font-size:15px}
 .game:first-child h3{font-size:32px}.game:first-child p{font-size:18px}
 .boards{background:var(--green);color:#fff}
@@ -53,8 +57,8 @@ footer{background:var(--ink);color:#fff}footer a{color:var(--yellow);display:inl
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}.boards :focus-visible,footer :focus-visible{outline-color:#fff}
 [hidden]{display:none!important}
 @media(max-width:1000px){.games{grid-template-columns:repeat(2,minmax(0,1fr))}.game:nth-child(n){grid-column:span 1}.game:first-child{grid-column:1/-1}.game:first-child img{flex:none;height:auto;aspect-ratio:8/5}.sign{grid-template-columns:minmax(0,1fr)}}
-/* phones: full-width cards, then the small ones in pairs with just a name */
-@media(max-width:600px){.game:nth-child(-n+5){grid-column:1/-1}.game:nth-child(n+6) h3{margin:0;font-size:18px}.game:nth-child(n+6) p{display:none}}
+/* phones: full-width cards, then the small ones in pairs with just a name and tags */
+@media(max-width:600px){.game:nth-child(-n+5){grid-column:1/-1}.game:nth-child(n+6) h3{font-size:18px}.game:nth-child(n+6) div{padding:12px 12px 14px}.game:nth-child(n+6) p{display:none}}
 @media(prefers-reduced-motion:reduce){.game{transition:none}}
 </style>
 </head>
@@ -62,7 +66,7 @@ footer{background:var(--ink);color:#fff}footer a{color:var(--yellow);display:inl
 <main>
 <header class="band"><div class="in">
   <h1>Games by Sahil Koditkar</h1>
-  <p>Race, build and trade, free in your browser. Nothing to install.</p>
+  <p>Race, fight, build and trade, free in your browser. Nothing to install.</p>
   <nav class="games" id="games" aria-label="Games"></nav>
 </div></header>
 
@@ -95,25 +99,28 @@ footer{background:var(--ink);color:#fff}footer a{color:var(--yellow);display:inl
   // To add a game: put a 960x600 cover in covers/<id>.webp and add a line here.
   // The first game is shown large. The id must match the game name used in setup.sql.
   // The order here is the order on the page.
+  // tags: what kind of game, its style, then who can play. For the last one:
+  //   'Solo' = one player only, '2 players' = on the same screen, 'Online' = a friend anywhere.
   // url: only for a game that is not at sahilkoditkar.github.io/game-<id>/.
   const GAMES = [
-    { id: 'roadway', name: 'Roadway', text: 'Draw the roads, beat the traffic and get every parcel home. Easy to start, hard to put down.' },
-    { id: 'rook-rally', name: 'Rook Rally', text: 'Fifteen rally stages, from forest to volcano.' },
-    { id: 'combat', name: 'Grim Verdict', text: 'One-on-one fights against the computer, a friend beside you or one online.' },
-    { id: 'monopoly', name: 'Skyline Tycoon', text: 'Trade world cities with 2 to 4 players, or against the computer.' },
-    { id: 'airline', name: 'Contrail', text: 'Build an airline and join up the world.' },
-    { id: 'duel-hub', name: 'Duel Hub', text: '26 quick games for two. Play a friend or the computer. Can take a minute to wake up.', url: 'https://game2p.onrender.com/' },
-    { id: 'city', name: 'Townwright', text: 'Lay roads, zone land and run a living 3D town.' },
-    { id: 'turbo-tour', name: 'Turbo Tour', text: 'Six crews run the island. Race them, beat their bosses and keep their cars.' },
-    { id: 'horn-ok-pune', name: 'Horn OK Pune', text: 'Open-world racing on an island shaped like Pune district.' },
-    { id: 'f1', name: 'Overcut', text: 'Open-wheel racing with changing weather and pit stops.' },
-    { id: 'empire', name: 'Kilnborn', text: 'Raise a village of fired clay, build walls and break your rivals.' },
+    { id: 'roadway', name: 'Roadway', tags: ['Puzzle', 'Traffic', 'Solo'], text: 'Draw the roads, beat the traffic and get every parcel home. Easy to start, hard to put down.' },
+    { id: 'rook-rally', name: 'Rook Rally', tags: ['Rally', 'Drift', '2 players'], text: 'Fifteen rally stages, from forest to volcano. Beat the clock, drift for points or race a friend.' },
+    { id: 'combat', name: 'Grim Verdict', tags: ['Fighting', '1 v 1', 'Online'], text: 'One-on-one fights against the computer, a friend beside you or one online.' },
+    { id: 'monopoly', name: 'Skyline Tycoon', tags: ['Board game', 'Trading', '2–4 players'], text: 'Buy world cities, build skyscrapers and bankrupt your rivals, with friends or the computer.' },
+    { id: 'airline', name: 'Contrail', tags: ['Tycoon', 'Airline', 'Solo'], text: 'Buy planes, open routes and grow an airline that joins up the world.' },
+    { id: 'duel-hub', name: 'Duel Hub', tags: ['Mini games', '1 v 1', 'Online'], text: '26 quick games for two. Play a friend, a stranger or the computer. Can take a minute to wake up.', url: 'https://game2p.onrender.com/' },
+    { id: 'city', name: 'Townwright', tags: ['City builder', '3D', 'Solo'], text: 'Lay roads, zone land and run a living 3D town.' },
+    { id: 'turbo-tour', name: 'Turbo Tour', tags: ['Racing', 'Drift', '2 players'], text: 'Six crews run the island. Race them, beat their bosses and keep their cars.' },
+    { id: 'horn-ok-pune', name: 'Horn OK Pune', tags: ['Driving', 'Open world', 'Solo'], text: 'Drive a cab or a painted truck around a little Pune, or just roam.' },
+    { id: 'f1', name: 'Overcut', tags: ['Racing', 'Formula', 'Solo'], text: 'Open-wheel racing with changing weather and pit stops.' },
+    { id: 'empire', name: 'Kilnborn', tags: ['Strategy', 'Battle', 'Solo'], text: 'Raise a village of fired clay, build walls and break your rivals.' },
   ];
   const $ = (id) => document.getElementById(id);
 
   $('games').innerHTML = GAMES.map((g, i) => `<a class="game" href="${g.url || `../game-${g.id}/`}">
     <img src="covers/${g.id}.webp" width="960" height="600" alt=""${i > 4 ? ' loading="lazy"' : ''}>
-    <div><h3>${g.name}</h3><p>${g.text}</p></div></a>`).join('');
+    <div><h3>${g.name}</h3>
+    <span class="tags">${g.tags.map((t) => `<span>${t}</span>`).join(' ')}</span><p>${g.text}</p></div></a>`).join('');
 
   const options = (select, list) => select.replaceChildren(...list.map(([value, label]) => new Option(label, value)));
   let boards = [], latest = 0;
