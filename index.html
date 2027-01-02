@@ -33,7 +33,11 @@ header p{margin-top:10px;font-size:20px}
 .game:hover{transform:translateY(3px);box-shadow:0 2px 0 #c98f00}
 .game img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;background:var(--ink)}
 .game:first-child img{flex:1;height:0;min-height:260px;aspect-ratio:auto}
-.game div{padding:14px 16px 16px}
+.game div{position:relative;padding:14px 16px 16px}
+/* how to play it, on the corner of the cover */
+.play{position:absolute;right:8px;bottom:100%;margin-bottom:8px;display:flex;gap:4px;padding:5px 8px 2px;border-radius:99px;background:var(--yellow);font-size:16px;line-height:1.25;box-shadow:0 1px 4px #0006}
+.game:first-child .play{right:12px;margin-bottom:12px;padding:6px 11px 3px;font-size:21px}
+.game:nth-child(n+6) .play{right:6px;margin-bottom:6px;gap:2px;padding:4px 6px 1px;font-size:13px}
 .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
 .tags span{padding:3px 8px 1px;border-radius:99px;background:#fff0c2;font-size:13px;font-weight:700;line-height:1.4;white-space:nowrap}
 .tags span:last-child{background:var(--green);color:#fff}
@@ -101,25 +105,28 @@ footer{background:var(--ink);color:#fff}footer a{color:var(--yellow);display:inl
   // The order here is the order on the page.
   // tags: what kind of game, its style, then who can play. For the last one:
   //   'Solo' = one player only, '2 players' = on the same screen, 'Online' = a friend anywhere.
+  // play: the main ways to control it, from the PLAY list below. They show as emoji on the cover.
   // url: only for a game that is not at sahilkoditkar.github.io/game-<id>/.
   const GAMES = [
-    { id: 'roadway', name: 'Roadway', tags: ['Puzzle', 'Traffic', 'Solo'], text: 'Draw the roads, beat the traffic and get every parcel home. Easy to start, hard to put down.' },
-    { id: 'rook-rally', name: 'Rook Rally', tags: ['Rally', 'Drift', '2 players'], text: 'Fifteen rally stages, from forest to volcano. Beat the clock, drift for points or race a friend.' },
-    { id: 'combat', name: 'Grim Verdict', tags: ['Fighting', '1 v 1', 'Online'], text: 'One-on-one fights against the computer, a friend beside you or one online.' },
-    { id: 'monopoly', name: 'Skyline Tycoon', tags: ['Board game', 'Trading', '2–4 players'], text: 'Buy world cities, build skyscrapers and bankrupt your rivals, with friends or the computer.' },
-    { id: 'airline', name: 'Contrail', tags: ['Tycoon', 'Airline', 'Solo'], text: 'Buy planes, open routes and grow an airline that joins up the world.' },
-    { id: 'duel-hub', name: 'Duel Hub', tags: ['Mini games', '1 v 1', 'Online'], text: '26 quick games for two. Play a friend, a stranger or the computer. Can take a minute to wake up.', url: 'https://game2p.onrender.com/' },
-    { id: 'city', name: 'Townwright', tags: ['City builder', '3D', 'Solo'], text: 'Lay roads, zone land and run a living 3D town.' },
-    { id: 'turbo-tour', name: 'Turbo Tour', tags: ['Racing', 'Drift', '2 players'], text: 'Six crews run the island. Race them, beat their bosses and keep their cars.' },
-    { id: 'horn-ok-pune', name: 'Horn OK Pune', tags: ['Driving', 'Open world', 'Solo'], text: 'Drive a cab or a painted truck around a little Pune, or just roam.' },
-    { id: 'f1', name: 'Overcut', tags: ['Racing', 'Formula', 'Solo'], text: 'Open-wheel racing with changing weather and pit stops.' },
-    { id: 'empire', name: 'Kilnborn', tags: ['Strategy', 'Battle', 'Solo'], text: 'Raise a village of fired clay, build walls and break your rivals.' },
+    { id: 'roadway', name: 'Roadway', tags: ['Puzzle', 'Traffic', 'Solo'], play: ['mouse', 'touch'], text: 'Draw the roads, beat the traffic and get every parcel home. Easy to start, hard to put down.' },
+    { id: 'rook-rally', name: 'Rook Rally', tags: ['Rally', 'Drift', '2 players'], play: ['keyboard', 'controller', 'touch'], text: 'Fifteen rally stages, from forest to volcano. Beat the clock, drift for points or race a friend.' },
+    { id: 'combat', name: 'Grim Verdict', tags: ['Fighting', '1 v 1', 'Online'], play: ['keyboard', 'controller', 'touch'], text: 'One-on-one fights against the computer, a friend beside you or one online.' },
+    { id: 'monopoly', name: 'Skyline Tycoon', tags: ['Board game', 'Trading', '2–4 players'], play: ['mouse', 'touch'], text: 'Buy world cities, build skyscrapers and bankrupt your rivals, with friends or the computer.' },
+    { id: 'airline', name: 'Contrail', tags: ['Tycoon', 'Airline', 'Solo'], play: ['mouse', 'touch'], text: 'Buy planes, open routes and grow an airline that joins up the world.' },
+    { id: 'duel-hub', name: 'Duel Hub', tags: ['Mini games', '1 v 1', 'Online'], play: ['mouse', 'keyboard', 'touch'], text: '26 quick games for two. Play a friend, a stranger or the computer. Can take a minute to wake up.', url: 'https://game2p.onrender.com/' },
+    { id: 'city', name: 'Townwright', tags: ['City builder', '3D', 'Solo'], play: ['mouse', 'touch'], text: 'Lay roads, zone land and run a living 3D town.' },
+    { id: 'turbo-tour', name: 'Turbo Tour', tags: ['Racing', 'Drift', '2 players'], play: ['keyboard', 'controller', 'touch'], text: 'Six crews run the island. Race them, beat their bosses and keep their cars.' },
+    { id: 'horn-ok-pune', name: 'Horn OK Pune', tags: ['Driving', 'Open world', 'Solo'], play: ['keyboard', 'controller', 'touch'], text: 'Drive a cab or a painted truck around a little Pune, or just roam.' },
+    { id: 'f1', name: 'Overcut', tags: ['Racing', 'Formula', 'Solo'], play: ['keyboard', 'controller', 'touch'], text: 'Open-wheel racing with changing weather and pit stops.' },
+    { id: 'empire', name: 'Kilnborn', tags: ['Strategy', 'Battle', 'Solo'], play: ['mouse', 'touch'], text: 'Raise a village of fired clay, build walls and break your rivals.' },
   ];
+  const PLAY = { keyboard: '⌨️', mouse: '🖱️', controller: '🎮', touch: '📱' };
   const $ = (id) => document.getElementById(id);
 
   $('games').innerHTML = GAMES.map((g, i) => `<a class="game" href="${g.url || `../game-${g.id}/`}">
     <img src="covers/${g.id}.webp" width="960" height="600" alt=""${i > 4 ? ' loading="lazy"' : ''}>
     <div><h3>${g.name}</h3>
+    <span class="play" role="img" aria-label="Play with ${g.play.join(', ')}" title="Play with ${g.play.join(', ')}">${g.play.map((p) => `<span>${PLAY[p]}</span>`).join('')}</span>
     <span class="tags">${g.tags.map((t) => `<span>${t}</span>`).join(' ')}</span><p>${g.text}</p></div></a>`).join('');
 
   const options = (select, list) => select.replaceChildren(...list.map(([value, label]) => new Option(label, value)));
